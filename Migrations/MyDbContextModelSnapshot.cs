@@ -159,6 +159,33 @@ namespace Horizon.Migrations
                     b.ToTable("Product");
                 });
 
+            modelBuilder.Entity("Horizon.Models.ProductReceipt", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("CostPrice")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReceiptDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductReceipts");
+                });
+
             modelBuilder.Entity("Horizon.Models.Review", b =>
                 {
                     b.Property<int>("Id")
@@ -437,10 +464,21 @@ namespace Horizon.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("Horizon.Models.Review", b =>
+            modelBuilder.Entity("Horizon.Models.ProductReceipt", b =>
                 {
                     b.HasOne("Horizon.Models.Product", "Product")
                         .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Horizon.Models.Review", b =>
+                {
+                    b.HasOne("Horizon.Models.Product", "Product")
+                        .WithMany("Reviews")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -515,6 +553,11 @@ namespace Horizon.Migrations
             modelBuilder.Entity("Horizon.Models.Order", b =>
                 {
                     b.Navigation("OrderDetails");
+                });
+
+            modelBuilder.Entity("Horizon.Models.Product", b =>
+                {
+                    b.Navigation("Reviews");
                 });
 #pragma warning restore 612, 618
         }
