@@ -2,15 +2,22 @@
 
 <div class="col-lg-3 col-md-6 mb-4">
     <div class="card h-100 shadow-sm gfl-card">
-        @* Thêm class gfl-card *@
-        <a asp-area="Customer" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">
+        @* THAY ĐỔI: asp-route-id="@Model.Id" thành asp-route-slug="@Model.Slug" *@
+        <a asp-area="Customer" asp-controller="Products" asp-action="Details" asp-route-slug="@Model.Slug">
             <img class="card-img-top" src="@(Model.ImageUrl ?? "/images/placeholder.png")" alt="@Model.Name">
         </a>
+
         <div class="card-body d-flex flex-column">
             <h5 class="card-title">
-                <a class="text-decoration-none" asp-area="Customer" asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+                @* THAY ĐỔI: asp-route-id="@Model.Id" thành asp-route-slug="@Model.Slug" *@
+                <a class="text-decoration-none" asp-area="Customer" asp-controller="Products" asp-action="Details" asp-route-slug="@Model.Slug">
+                    @Model.Name
+                </a>
             </h5>
-            <p class="card-text text-muted small">@Model.Category.Name</p>
+
+            @* Hiển thị tên danh mục (Sử dụng Safe Navigation ? đề phòng null) *@
+            <p class="card-text text-muted small">@Model.Category?.Name</p>
+
             <div class="mt-auto">
                 <p class="product-price">
                     @if (Model.SalePrice != null && Model.SalePrice < Model.Price)
@@ -25,8 +32,10 @@
                 </p>
             </div>
         </div>
+
         <div class="card-footer">
             <form asp-area="Customer" asp-controller="ShoppingCart" asp-action="AddToCart" method="post">
+                @* Giữ nguyên ID ở đây để Backend xử lý giỏ hàng *@
                 <input type="hidden" name="productId" value="@Model.Id" />
                 <div class="d-grid">
                     <button type="submit" class="btn btn-primary">Add to Cart</button>
